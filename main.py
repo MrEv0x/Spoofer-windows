@@ -1,6 +1,6 @@
 import sys
 from PySide6.QtWidgets import QApplication
-from custom_frost.ui import MainWindow
+from ui import MainWindowэ
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
