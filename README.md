@@ -32,3 +32,4 @@ The EXE is not included because this project must be packaged on Windows against
 5. Extract the artifact; it contains `CUSTOM-Frost.exe`.
 
 The workflow builds a single-file, 64-bit Windows executable on a GitHub-hosted Windows runner. The artifact is retained for 14 days. The EXE still needs to be tested on a real Windows 11 PC before relying on network-changing features.
+[![Build CUSTOM Frost for Windows](https://github.com/MrEv0x/Spoofer-windows/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/MrEv0x/Spoofer-windows/actions/workflows/main.yml)
