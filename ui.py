@@ -6,7 +6,7 @@ from PySide6.QtWidgets import (
     QStackedWidget, QListWidget, QListWidgetItem, QMessageBox, QTextEdit, QLineEdit,
     QComboBox, QFormLayout, QFileDialog, QCheckBox
 )
-from . import core
+import core
 
 LIGHT = """
 QWidget { background:#F3F6FB; color:#263449; font-family:'Segoe UI'; font-size:10pt; }
