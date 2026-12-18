@@ -7,7 +7,6 @@ from pathlib import Path
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
-from ui import MainWindow
 
 
 def resource_path(relative_path: str) -> Path:
@@ -21,6 +20,7 @@ def run_smoke_test() -> int:
     log_path = Path(tempfile.gettempdir()) / "frost-spoofer-self-test.log"
     try:
         import core  # noqa: F401
+        from ui import MainWindow
 
         icon_path = resource_path("assets/frost-spoofer.ico")
         logo_path = resource_path("assets/frost-spoofer-logo.svg")
@@ -57,6 +57,8 @@ def run_smoke_test() -> int:
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         raise SystemExit(run_smoke_test())
+
+    from ui import MainWindow
 
     app = QApplication(sys.argv)
     app.setApplicationName("FROST SPOOFER")
