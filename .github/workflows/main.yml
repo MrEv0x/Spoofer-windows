@@ -1,8 +1,9 @@
-
-name: Build CUSTOM Frost for Windows
+name: Build FROST SPOOFER for Windows
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main, frost-spoofer-branding-fix]
 
 permissions:
   contents: read
@@ -10,28 +11,56 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          architecture: "x64"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pyinstaller
+          python -m pip install -r requirements.txt
+          python -m pip install pyinstaller
 
-      - name: Build CUSTOM Frost
+      - name: Generate branded Windows icon
         run: |
-          pyinstaller --noconfirm --clean --windowed --onefile --name CUSTOM-Frost --hidden-import=ui --hidden-import=core --collect-all PySide6 main.py
+          python tools/generate_icon.py
+          if (!(Test-Path "assets/frost-spoofer.ico")) { throw "ICO generation failed" }
 
-      - name: Upload EXE
+      - name: Verify source imports
+        run: |
+          python -c "import ui, core; print('SOURCE_IMPORTS_OK')"
+
+      - name: Build standalone EXE
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed `
+            --name FROST-SPOOFER `
+            --paths "$env:GITHUB_WORKSPACE" `
+            --icon "assets/frost-spoofer.ico" `
+            --add-data "assets/frost-spoofer-logo.svg;assets" `
+            --add-data "assets/frost-spoofer.ico;assets" `
+            --hidden-import ui `
+            --hidden-import core `
+            --collect-all PySide6 `
+            main.py
+
+      - name: Verify packaged imports
+        shell: pwsh
+        run: |
+          if (!(Test-Path "dist/FROST-SPOOFER.exe")) { throw "EXE was not created" }
+          & "dist/FROST-SPOOFER.exe" --self-test
+          if ($LASTEXITCODE -ne 0) { throw "Packaged import self-test failed" }
+
+      - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: CUSTOM-Frost-Windows-x64
-          path: dist/CUSTOM-Frost.exe
+          name: FROST-SPOOFER-Windows-x64
+          path: dist/FROST-SPOOFER.exe
+          if-no-files-found: error
+          retention-days: 14
