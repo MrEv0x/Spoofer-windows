@@ -57,12 +57,24 @@ jobs:
             --collect-all PySide6 `
             main.py
 
+      - name: Build console diagnostic executable
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --console `
+            --name FROST-SPOOFER-TEST `
+            --paths "$env:GITHUB_WORKSPACE" `
+            --add-data "assets;assets" `
+            --hidden-import ui `
+            --hidden-import core `
+            --collect-all PySide6 `
+            main.py
+
       - name: Verify packaged imports
         shell: pwsh
         run: |
           if (!(Test-Path "dist/FROST-SPOOFER.exe")) { throw "EXE was not created" }
           $env:QT_QPA_PLATFORM = "offscreen"
-          & "dist/FROST-SPOOFER.exe" --self-test
+          & "dist/FROST-SPOOFER-TEST.exe" --self-test
           if ($LASTEXITCODE -ne 0) {
             $testLog = Join-Path $env:TEMP "frost-spoofer-self-test.log"
             if (Test-Path $testLog) { Get-Content $testLog }
