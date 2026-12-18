@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+<defs>
+ <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E9FBFF"/><stop offset=".42" stop-color="#73D8FF"/><stop offset="1" stop-color="#3474E8"/></linearGradient>
+ <linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#F5FDFF"/><stop offset=".48" stop-color="#9DE8FF"/><stop offset="1" stop-color="#5B9BFF"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(22 18)" filter="url(#glow)">
+ <path d="M160 4 286 76 286 220 160 292 34 220 34 76Z" fill="#10263D" stroke="url(#ice)" stroke-width="10"/>
+ <path d="M160 28 264 88 264 208 160 268 56 208 56 88Z" fill="none" stroke="#8FE7FF" stroke-opacity=".48" stroke-width="3"/>
+ <g stroke="url(#ice)" stroke-width="10" stroke-linecap="round" fill="none">
+  <path d="M160 78V216M100 112l120 70M100 182l120-70"/>
+  <path d="m160 78-18 20m18-20 18 20m-18 118-18-20m18 20 18-20"/>
+  <path d="m100 112 26 2m-26-2 8 24m112 34-26-2m26 2-8-24"/>
+  <path d="m100 182 8-24m-8 24 26-2m94-70-8 24m8-24-26 2"/>
+ </g>
+ <circle cx="160" cy="147" r="13" fill="#E9FBFF"/>
+</g>
+<g transform="translate(360 0)">
+ <text x="0" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="108" font-weight="800" letter-spacing="3" fill="url(#word)">FROST</text>
+ <text x="5" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="700" letter-spacing="15" fill="#EAF8FF">SPOOFER</text>
+ <path d="M8 291H770" stroke="url(#ice)" stroke-width="4" opacity=".8"/>
+ <text x="8" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="5" fill="#9BBAD7">SYSTEM CONTROL  •  NETWORK TOOLS</text>
+</g>
+</svg>
