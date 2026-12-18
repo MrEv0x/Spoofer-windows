@@ -1,35 +1,38 @@
-# CUSTOM — Frost Edition
+# FROST SPOOFER — Frost Edition
 
-Windows 11 network and system manager. This is a source project; the Windows EXE is built on a Windows 10/11 machine.
+A Windows 10 (22H2 or later) / Windows 11 x64 network diagnostics and recovery utility with a Frost-themed desktop interface.
 
 ## Safety model
-- Read-only inventory by default.
-- Before a network-changing action, saves a timestamped JSON snapshot under `%LOCALAPPDATA%\CUSTOM-Frost\backups`.
-- Shows a confirmation before actions that may interrupt connectivity.
-- Never changes BIOS/firmware serials, disk serials, motherboard UUIDs, Windows activation identifiers, or anti-cheat / ban identifiers.
-- Restore currently restores adapter IPv4 mode/address/gateway and DNS where the snapshot contains enough data.
-- Winsock reset is explicitly marked as requiring a reboot.
+- Read-only system inventory by default.
+- Creates a timestamped JSON network snapshot before supported network changes.
+- Confirms actions that can interrupt connectivity.
+- Includes DNS management, DHCP renewal, DNS cache clearing, Winsock reset, and network snapshot restore.
+- Does not modify BIOS/firmware serials, disk serials, motherboard UUIDs, Windows activation identifiers, or anti-cheat / ban identifiers. It is not a protected-HWID bypass tool.
+- Restore covers the IPv4 mode/address, default gateway, and DNS values captured in the snapshot. It does not preserve every advanced adapter property, VPN route, proxy, or all IPv6 settings.
 
 ## Requirements
-- Windows 11 (64-bit), Python 3.11+
-- `pip install -r requirements.txt`
+- Windows 10 22H2 or later, 64-bit, or Windows 11 64-bit.
+- Python 3.11+ for running from source.
+- Run as Administrator for network-changing actions. Read-only diagnostics do not require elevation.
 
-## Run
-`python main.py`
+## Run from source
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py
+```
 
-Run as Administrator for network changes. Read-only diagnostics work without elevation.
+## Build the EXE locally
+Run `build_windows.bat` on a Windows machine. Output: `dist\FROST-SPOOFER.exe`.
 
-## Build EXE (on Windows)
-Run `build_windows.bat`. Output: `dist\CUSTOM-Frost.exe`.
+## GitHub Actions build and release
+Push to `frost-spoofer-branding-fix` or manually run the **Build FROST SPOOFER for Windows** workflow. The workflow:
+1. Installs the pinned project dependencies.
+2. Generates the Windows ICO from the source SVG.
+3. Runs source import and network-core unit tests.
+4. Builds a single-file Windows x64 EXE.
+5. Runs a packaged smoke test that imports the modules, loads the icon/logo, and constructs the real Qt window without performing system changes.
+6. Uploads the EXE as a workflow artifact and publishes a GitHub pre-release only if every preceding step passes.
 
-The EXE is not included because this project must be packaged on Windows against Windows runtime dependencies.
-
-## Cloud build (no local BAT required)
-1. Upload this project to a GitHub repository (the default branch should be `main`).
-2. Open the repository's **Actions** tab.
-3. Select **Build CUSTOM Frost for Windows** and click **Run workflow** (or push a commit to `main`).
-4. When the run finishes, open it and download the artifact named **CUSTOM-Frost-Windows-x64**.
-5. Extract the artifact; it contains `CUSTOM-Frost.exe`.
-
-The workflow builds a single-file, 64-bit Windows executable on a GitHub-hosted Windows runner. The artifact is retained for 14 days. The EXE still needs to be tested on a real Windows 11 PC before relying on network-changing features.
-[![Build CUSTOM Frost for Windows](https://github.com/MrEv0x/Spoofer-windows/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/MrEv0x/Spoofer-windows/actions/workflows/main.yml)
+A green workflow and smoke test do not replace testing on physical Windows 10/11 computers. Network-changing operations should first be tested on a spare/test machine with a recovery path.
