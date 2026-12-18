@@ -1,35 +1,66 @@
-# CUSTOM — Frost Edition
+# ❄️ FROST SPOOFER — Frost Edition
 
-Windows 11 network and system manager. This is a source project; the Windows EXE is built on a Windows 10/11 machine.
+**Лёгкая Windows-утилита для диагностики и восстановления сетевых настроек.**  
+Современный интерфейс в стиле Frost, понятные действия, резервные снимки конфигурации и контроль перед операциями, которые могут временно прервать подключение.
 
-## Safety model
-- Read-only inventory by default.
-- Before a network-changing action, saves a timestamped JSON snapshot under `%LOCALAPPDATA%\CUSTOM-Frost\backups`.
-- Shows a confirmation before actions that may interrupt connectivity.
-- Never changes BIOS/firmware serials, disk serials, motherboard UUIDs, Windows activation identifiers, or anti-cheat / ban identifiers.
-- Restore currently restores adapter IPv4 mode/address/gateway and DNS where the snapshot contains enough data.
-- Winsock reset is explicitly marked as requiring a reboot.
+<p align="center">
+  <a href="https://github.com/MrEv0x/Spoofer-windows/releases/tag/v1.0.0-beta.1"><strong>⬇️ Скачать FROST SPOOFER v1.0.0-beta.1</strong></a>
+  ·
+  <a href="https://github.com/MrEv0x/Spoofer-windows/releases">Все релизы</a>
+</p>
 
-## Requirements
-- Windows 11 (64-bit), Python 3.11+
-- `pip install -r requirements.txt`
+> **Текущий релиз:** v1.0.0-beta.1 · Windows x64 · предварительная версия  
+> Прямая загрузка: [FROST-SPOOFER.exe](https://github.com/MrEv0x/Spoofer-windows/releases/download/v1.0.0-beta.1/FROST-SPOOFER.exe)
 
-## Run
-`python main.py`
+## Возможности
 
-Run as Administrator for network changes. Read-only diagnostics work without elevation.
+- Просмотр сетевых адаптеров и основных системных/сетевых параметров.
+- Диагностика внешнего IP и текущего сетевого состояния.
+- Управление DNS-серверами.
+- Обновление DHCP-аренды и очистка DNS-кэша.
+- Сброс Winsock с предупреждением о необходимости перезагрузки.
+- Создание временных резервных снимков перед поддерживаемыми сетевыми изменениями.
+- Восстановление сохранённых параметров IPv4 и DNS, если в снимке достаточно данных.
+- Frost-интерфейс для Windows с понятными подтверждениями действий.
 
-## Build EXE (on Windows)
-Run `build_windows.bat`. Output: `dist\CUSTOM-Frost.exe`.
+## Безопасность и ограничения
 
-The EXE is not included because this project must be packaged on Windows against Windows runtime dependencies.
+FROST SPOOFER предназначен для диагностики и обслуживания сети. Программа не изменяет BIOS/UEFI и прошивки, серийные номера дисков, UUID материнской платы, идентификаторы активации Windows или идентификаторы античита/банов. Она не является инструментом обхода HWID-защит или античита.
 
-## Cloud build (no local BAT required)
-1. Upload this project to a GitHub repository (the default branch should be `main`).
-2. Open the repository's **Actions** tab.
-3. Select **Build CUSTOM Frost for Windows** and click **Run workflow** (or push a commit to `main`).
-4. When the run finishes, open it and download the artifact named **CUSTOM-Frost-Windows-x64**.
-5. Extract the artifact; it contains `CUSTOM-Frost.exe`.
+Восстановление возвращает только поддерживаемые параметры IPv4 (режим получения адреса, адрес, шлюз) и DNS, сохранённые в снимке. Оно **не является полным образом системы** и не гарантирует восстановление всех расширенных параметров адаптера, IPv6, VPN-маршрутов, прокси и сторонних сетевых фильтров.
 
-The workflow builds a single-file, 64-bit Windows executable on a GitHub-hosted Windows runner. The artifact is retained for 14 days. The EXE still needs to be tested on a real Windows 11 PC before relying on network-changing features.
-[![Build CUSTOM Frost for Windows](https://github.com/MrEv0x/Spoofer-windows/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/MrEv0x/Spoofer-windows/actions/workflows/main.yml)
+Перед сетевыми изменениями запускайте программу от имени администратора. Диагностика только для чтения обычно не требует повышения прав. Перед сбросом Winsock сохраните работу: операция потребует перезагрузки.
+
+## Системные требования
+
+- Windows 10 22H2 или новее, 64-разрядная, либо Windows 11 x64.
+- Для запуска из исходников — Python 3.11 или новее.
+
+## Установка и запуск
+
+### Готовая версия
+
+1. Откройте страницу [релиза v1.0.0-beta.1](https://github.com/MrEv0x/Spoofer-windows/releases/tag/v1.0.0-beta.1).
+2. Скачайте **FROST-SPOOFER.exe**.
+3. Запустите файл. Для изменения сетевых настроек используйте запуск от имени администратора.
+
+### Из исходного кода
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py
+```
+
+## Сборка EXE
+
+На Windows запустите `build_windows.bat`. Результат сборки появится в `dist\FROST-SPOOFER.exe`.
+
+GitHub Actions автоматически проверяет исходный код и тесты ядра, собирает Windows x64 EXE и выполняет smoke test диагностической сборки. Успешная CI-сборка не заменяет проверку на физическом ПК с Windows. Сетевые операции сначала проверяйте на тестовой системе и убедитесь, что у вас есть альтернативный способ восстановить подключение.
+
+## История релизов
+
+- **v1.0.0-beta.1** — первая публичная предварительная сборка FROST SPOOFER: фирменное оформление, Windows x64 EXE, базовая диагностика и поддерживаемые операции восстановления.
+
+[Открыть страницу релизов](https://github.com/MrEv0x/Spoofer-windows/releases) · [Исходный код](https://github.com/MrEv0x/Spoofer-windows)
