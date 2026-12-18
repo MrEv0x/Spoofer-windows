@@ -6,7 +6,7 @@ on:
     branches: [main, frost-spoofer-branding-fix]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -57,10 +57,20 @@ jobs:
           & "dist/FROST-SPOOFER.exe" --self-test
           if ($LASTEXITCODE -ne 0) { throw "Packaged import self-test failed" }
 
-      - name: Upload executable
+      - name: Upload executable artifact
         uses: actions/upload-artifact@v4
         with:
           name: FROST-SPOOFER-Windows-x64
           path: dist/FROST-SPOOFER.exe
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish GitHub pre-release
+        if: github.ref == 'refs/heads/frost-spoofer-branding-fix'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-beta.1
+          name: FROST SPOOFER v1.0.0-beta.1
+          prerelease: true
+          generate_release_notes: true
+          files: dist/FROST-SPOOFER.exe
