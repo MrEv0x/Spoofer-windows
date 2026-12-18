@@ -43,8 +43,7 @@ jobs:
             --name FROST-SPOOFER `
             --paths "$env:GITHUB_WORKSPACE" `
             --icon "assets/frost-spoofer.ico" `
-            --add-data "assets/frost-spoofer-logo.svg;assets" `
-            --add-data "assets/frost-spoofer.ico;assets" `
+            --add-data "assets;assets" `
             --hidden-import ui `
             --hidden-import core `
             --collect-all PySide6 `
@@ -54,8 +53,17 @@ jobs:
         shell: pwsh
         run: |
           if (!(Test-Path "dist/FROST-SPOOFER.exe")) { throw "EXE was not created" }
+          $env:QT_QPA_PLATFORM = "offscreen"
           & "dist/FROST-SPOOFER.exe" --self-test
-          if ($LASTEXITCODE -ne 0) { throw "Packaged import self-test failed" }
+          if ($LASTEXITCODE -ne 0) {
+            $testLog = Join-Path $env:TEMP "frost-spoofer-self-test.log"
+            if (Test-Path $testLog) { Get-Content $testLog }
+            throw "Packaged GUI smoke test failed"
+          }
+          $testLog = Join-Path $env:TEMP "frost-spoofer-self-test.log"
+          if (!(Test-Path $testLog) -or !(Get-Content $testLog -Raw).Contains("PASS:")) {
+            throw "Packaged GUI smoke test did not report PASS"
+          }
 
       - name: Upload executable artifact
         uses: actions/upload-artifact@v4
