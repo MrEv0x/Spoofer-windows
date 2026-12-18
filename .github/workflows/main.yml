@@ -93,12 +93,36 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Publish GitHub pre-release
+      - name: Publish FROST SPOOFER release
         if: github.ref == 'refs/heads/frost-spoofer-branding-fix'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-beta.1
-          name: FROST SPOOFER v1.0.0-beta.1
-          prerelease: true
-          generate_release_notes: true
+          tag_name: v1.0.0
+          name: FROST SPOOFER v1.0.0
+          prerelease: false
+          make_latest: true
+          overwrite_files: true
+          body: |
+            ## ❄️ FROST SPOOFER v1.0.0
+
+            Windows utility for network diagnostics and supported network configuration recovery.
+
+            ### Included
+            - Network adapter and system inventory
+            - External IP and network diagnostics
+            - DNS configuration, DNS cache flush and DHCP renewal
+            - Winsock reset with reboot warning
+            - Timestamped snapshots before supported network changes
+            - Restore of supported IPv4 and DNS settings from a snapshot
+            - Frost Edition Windows x64 application
+
+            ### Requirements
+            - Windows 10 22H2+ x64 or Windows 11 x64
+
+            ### Important safety notes
+            Run as Administrator for network configuration changes. Winsock reset requires a reboot. Restore covers only the supported IPv4 and DNS settings stored in the snapshot; it is not a full system or network backup.
+
+            This utility does not modify BIOS/UEFI, firmware, disk serials, motherboard UUIDs, Windows activation identifiers, or anti-cheat identifiers.
+
+            Built by GitHub Actions on Windows x64. The CI smoke test validates the packaged diagnostic build; it is not a substitute for testing the GUI on a physical Windows PC.
           files: dist/FROST-SPOOFER.exe
