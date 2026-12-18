@@ -1,6 +1,8 @@
 import json, os, traceback
 from pathlib import Path
 from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtGui import QIcon, QPixmap, QPainter
+from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QFrame,
     QStackedWidget, QListWidget, QListWidgetItem, QMessageBox, QTextEdit, QLineEdit,
@@ -39,7 +41,8 @@ class Worker(QThread):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("CUSTOM — Frost Edition")
+        self.setWindowTitle("FROST SPOOFER")
+        self.setWindowIcon(QIcon(str(self.asset_path("assets/frost-spoofer.ico"))))
         self.resize(1120, 740)
         self.dark = False
         self.backup_path = None
@@ -51,9 +54,25 @@ class MainWindow(QMainWindow):
         right = QVBoxLayout(); outer.addLayout(right,1)
         head = QHBoxLayout()
         brand = QVBoxLayout()
-        title = QLabel("❄  CUSTOM"); title.setStyleSheet("font-size:24pt;font-weight:700;")
-        sub = QLabel("FROST EDITION  •  SYSTEM CONTROL CENTER"); sub.setObjectName("muted")
-        brand.addWidget(title); brand.addWidget(sub); head.addLayout(brand); head.addStretch()
+        logo = QLabel()
+        logo_renderer = QSvgRenderer(str(self.asset_path("assets/frost-spoofer-logo.svg")))
+        logo_pixmap = QPixmap(500, 150)
+        logo_pixmap.fill(Qt.transparent)
+        painter = QPainter(logo_pixmap)
+        if logo_renderer.isValid():
+            logo_renderer.render(painter)
+        painter.end()
+        if not logo_pixmap.isNull():
+            logo.setPixmap(logo_pixmap)
+            brand.addWidget(logo)
+        title = QLabel("FROST SPOOFER")
+        title.setStyleSheet("font-size:20pt;font-weight:700;color:#75DFFF;")
+        sub = QLabel("FROST EDITION  •  SYSTEM CONTROL CENTER")
+        sub.setObjectName("muted")
+        brand.addWidget(title)
+        brand.addWidget(sub)
+        head.addLayout(brand)
+        head.addStretch()
         self.theme_btn = QPushButton("☾  Тёмная тема"); self.theme_btn.clicked.connect(self.toggle_theme); head.addWidget(self.theme_btn)
         right.addLayout(head)
         self.stack = QStackedWidget(); right.addWidget(self.stack,1)
@@ -62,6 +81,12 @@ class MainWindow(QMainWindow):
         self.nav.currentRowChanged.connect(self.stack.setCurrentIndex); self.nav.setCurrentRow(0)
         self.status = QLabel("● Готово · изменения не выполняются"); self.status.setObjectName("muted"); right.addWidget(self.status)
         self.apply_theme(); self.refresh_inventory()
+
+    @staticmethod
+    def asset_path(relative):
+        import sys
+        base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+        return base / relative
 
     def card(self, title, description=""):
         f=QFrame(); f.setObjectName("card"); l=QVBoxLayout(f); l.setContentsMargins(18,16,18,16)
@@ -133,7 +158,7 @@ class MainWindow(QMainWindow):
         self.dark=not self.dark; self.theme_btn.setText("☀  Светлая тема" if self.dark else "☾  Тёмная тема"); self.apply_theme()
     def ask_admin(self):
         if not core.is_admin():
-            QMessageBox.warning(self,"Нужны права администратора","Для этой операции запустите CUSTOM-Frost от имени администратора.")
+            QMessageBox.warning(self,"Нужны права администратора","Для этой операции запустите FROST SPOOFER от имени администратора.")
             return False
         return True
     def run_task(self, fn, title):
